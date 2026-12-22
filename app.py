@@ -11,6 +11,7 @@ from utils.search_engine import (
 )
 
 from utils.evaluation import evaluate_dataset
+from download_dataset import download_batik_dataset
 
 # ==========================================
 # KONFIGURASI HALAMAN
@@ -198,6 +199,32 @@ except Exception as error:
 
 split_df = get_split_data()
 
+
+@st.cache_resource
+def ensure_dataset():
+    """Pastikan seluruh gambar dataset tersedia."""
+
+    if split_df.empty or "relative_path" not in split_df.columns:
+        return False
+
+    missing_files = [
+        path
+        for path in split_df["relative_path"].astype(str)
+        if not (DATASET_DIR / path).is_file()
+    ]
+
+    if not missing_files:
+        return True
+
+    st.info("Dataset belum lengkap. Mengunduh dataset dari Hugging Face...")
+
+    success = download_batik_dataset()
+
+    return success
+
+
+with st.spinner("Memeriksa dan menyiapkan dataset batik..."):
+    dataset_ready = ensure_dataset()
 
 # ==========================================
 # SIDEBAR NAVIGATION
