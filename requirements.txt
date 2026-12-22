@@ -1,0 +1,11 @@
+streamlit
+numpy
+pandas
+opencv-python
+scikit-image
+scikit-learn
+pillow
+huggingface-hub
+matplotlib
+plotly
+tqdm

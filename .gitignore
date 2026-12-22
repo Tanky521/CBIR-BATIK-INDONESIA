@@ -1,0 +1,23 @@
+
+# Dataset mentah berukuran besar
+dataset/Batik-Indonesia/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
